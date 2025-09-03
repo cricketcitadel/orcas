@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Orcas XI Stats</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f4f4f4; }
+  </style>
+</head>
+<body>
+
+<h1>🏏 Orcas XI – Live Stats</h1>
+<p>Last updated: <span id="last-updated"></span></p>
+
+<h2>Top Batsmen</h2>
+<table id="batsmen-table"></table>
+
+<h2>Top Bowlers</h2>
+<table id="bowlers-table"></table>
+
+<script>
+fetch('stats.json')
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('last-updated').textContent = data.last_updated;
+    renderTable('batsmen-table', data.top_batsmen, ['name','runs','innings','average']);
+    renderTable('bowlers-table', data.top_bowlers, ['name','wickets','matches','average']);
+  });
+
+function renderTable(id, rows, cols) {
+  const table = document.getElementById(id);
+  let html = '<tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr>';
+  rows.forEach(r => {
+    html += '<tr>' + cols.map(c => `<td>${r[c]}</td>`).join('') + '</tr>';
+  });
+  table.innerHTML = html;
+}
+</script>
+
+</body>
+</html>

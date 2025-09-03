@@ -1,0 +1,11 @@
+{
+  "last_updated": "2025-09-03",
+  "top_batsmen": [
+    { "name": "Jyothi Prakash", "runs": 450, "innings": 10, "average": 45.0 },
+    { "name": "Manikandan", "runs": 380, "innings": 12, "average": 31.6 }
+  ],
+  "top_bowlers": [
+    { "name": "Siva", "wickets": 22, "matches": 8, "average": 15.4 },
+    { "name": "Keshore H", "wickets": 18, "matches": 9, "average": 19.8 }
+  ]
+}
